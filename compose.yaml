@@ -1,0 +1,7 @@
+services:
+  panorama:
+    build: .
+    image: panorama:local
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - "${DATA_DIR:-.}:/data"
