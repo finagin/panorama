@@ -1,5 +1,5 @@
 FROM php:8.4-cli-alpine
-RUN apk add --no-cache imagemagick imagemagick-heic \
+RUN apk add --no-cache imagemagick imagemagick-heic imagemagick-jpeg \
     && apk add --no-cache --virtual .build-deps $PHPIZE_DEPS imagemagick-dev \
     && pecl install imagick \
     && docker-php-ext-enable imagick \
