@@ -51,8 +51,9 @@ try {
     $image->transformImageColorspace(Imagick::COLORSPACE_SRGB);
     $width = $image->getImageWidth();
     $height = $image->getImageHeight();
-    $count = max(1, (int) ceil($width / ($height * 1.91)));
-    if ($count > 20 || $width / ($height * $count) < 0.8) {
+    // Use the largest valid slide count to approach the ideal 4:5 ratio.
+    $count = min(20, (int) floor(($width * 5) / ($height * 4)));
+    if ($count < 1 || $width / ($height * $count) > 1.91) {
         fail('Cannot fit image into 1–20 slides with aspect ratios from 0.8 to 1.91.');
     }
     $slideWidth = 1080;
